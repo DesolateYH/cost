@@ -11,7 +11,9 @@ import (
 
 // Client is designed to provide IDL-compatible methods with call-option parameter for kitex framework.
 type Client interface {
-	GetItem(ctx context.Context, req *item.GetItemReq, callOptions ...callopt.Option) (r *item.GetItemResp, err error)
+	GetItem(ctx context.Context, req *item.GetItemReq, callOptions ...callopt.Option) (r *item.ItemResp, err error)
+	CreateItem(ctx context.Context, req *item.CreateItemReq, callOptions ...callopt.Option) (r *item.ItemResp, err error)
+	UpdateItem(ctx context.Context, req *item.UpdateItemReq, callOptions ...callopt.Option) (r *item.ItemResp, err error)
 }
 
 // NewClient creates a client for the service defined in IDL.
@@ -43,7 +45,17 @@ type kItemServiceClient struct {
 	*kClient
 }
 
-func (p *kItemServiceClient) GetItem(ctx context.Context, req *item.GetItemReq, callOptions ...callopt.Option) (r *item.GetItemResp, err error) {
+func (p *kItemServiceClient) GetItem(ctx context.Context, req *item.GetItemReq, callOptions ...callopt.Option) (r *item.ItemResp, err error) {
 	ctx = client.NewCtxWithCallOptions(ctx, callOptions)
 	return p.kClient.GetItem(ctx, req)
+}
+
+func (p *kItemServiceClient) CreateItem(ctx context.Context, req *item.CreateItemReq, callOptions ...callopt.Option) (r *item.ItemResp, err error) {
+	ctx = client.NewCtxWithCallOptions(ctx, callOptions)
+	return p.kClient.CreateItem(ctx, req)
+}
+
+func (p *kItemServiceClient) UpdateItem(ctx context.Context, req *item.UpdateItemReq, callOptions ...callopt.Option) (r *item.ItemResp, err error) {
+	ctx = client.NewCtxWithCallOptions(ctx, callOptions)
+	return p.kClient.UpdateItem(ctx, req)
 }

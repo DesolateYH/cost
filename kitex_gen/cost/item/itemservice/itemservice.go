@@ -20,6 +20,20 @@ var serviceMethods = map[string]kitex.MethodInfo{
 		false,
 		kitex.WithStreamingMode(kitex.StreamingNone),
 	),
+	"createItem": kitex.NewMethodInfo(
+		createItemHandler,
+		newItemServiceCreateItemArgs,
+		newItemServiceCreateItemResult,
+		false,
+		kitex.WithStreamingMode(kitex.StreamingNone),
+	),
+	"updateItem": kitex.NewMethodInfo(
+		updateItemHandler,
+		newItemServiceUpdateItemArgs,
+		newItemServiceUpdateItemResult,
+		false,
+		kitex.WithStreamingMode(kitex.StreamingNone),
+	),
 }
 
 var (
@@ -104,6 +118,42 @@ func newItemServiceGetItemResult() interface{} {
 	return item.NewItemServiceGetItemResult()
 }
 
+func createItemHandler(ctx context.Context, handler interface{}, arg, result interface{}) error {
+	realArg := arg.(*item.ItemServiceCreateItemArgs)
+	realResult := result.(*item.ItemServiceCreateItemResult)
+	success, err := handler.(item.ItemService).CreateItem(ctx, realArg.Req)
+	if err != nil {
+		return err
+	}
+	realResult.Success = success
+	return nil
+}
+func newItemServiceCreateItemArgs() interface{} {
+	return item.NewItemServiceCreateItemArgs()
+}
+
+func newItemServiceCreateItemResult() interface{} {
+	return item.NewItemServiceCreateItemResult()
+}
+
+func updateItemHandler(ctx context.Context, handler interface{}, arg, result interface{}) error {
+	realArg := arg.(*item.ItemServiceUpdateItemArgs)
+	realResult := result.(*item.ItemServiceUpdateItemResult)
+	success, err := handler.(item.ItemService).UpdateItem(ctx, realArg.Req)
+	if err != nil {
+		return err
+	}
+	realResult.Success = success
+	return nil
+}
+func newItemServiceUpdateItemArgs() interface{} {
+	return item.NewItemServiceUpdateItemArgs()
+}
+
+func newItemServiceUpdateItemResult() interface{} {
+	return item.NewItemServiceUpdateItemResult()
+}
+
 type kClient struct {
 	c client.Client
 }
@@ -114,11 +164,31 @@ func newServiceClient(c client.Client) *kClient {
 	}
 }
 
-func (p *kClient) GetItem(ctx context.Context, req *item.GetItemReq) (r *item.GetItemResp, err error) {
+func (p *kClient) GetItem(ctx context.Context, req *item.GetItemReq) (r *item.ItemResp, err error) {
 	var _args item.ItemServiceGetItemArgs
 	_args.Req = req
 	var _result item.ItemServiceGetItemResult
 	if err = p.c.Call(ctx, "getItem", &_args, &_result); err != nil {
+		return
+	}
+	return _result.GetSuccess(), nil
+}
+
+func (p *kClient) CreateItem(ctx context.Context, req *item.CreateItemReq) (r *item.ItemResp, err error) {
+	var _args item.ItemServiceCreateItemArgs
+	_args.Req = req
+	var _result item.ItemServiceCreateItemResult
+	if err = p.c.Call(ctx, "createItem", &_args, &_result); err != nil {
+		return
+	}
+	return _result.GetSuccess(), nil
+}
+
+func (p *kClient) UpdateItem(ctx context.Context, req *item.UpdateItemReq) (r *item.ItemResp, err error) {
+	var _args item.ItemServiceUpdateItemArgs
+	_args.Req = req
+	var _result item.ItemServiceUpdateItemResult
+	if err = p.c.Call(ctx, "updateItem", &_args, &_result); err != nil {
 		return
 	}
 	return _result.GetSuccess(), nil

@@ -20,6 +20,7 @@ import (
 	"cost/kitex_gen/cost/item"
 	"cost/kitex_gen/cost/item/itemservice"
 	"github.com/cloudwego/kitex/client"
+	"github.com/samber/lo"
 	"log"
 	"time"
 )
@@ -30,8 +31,21 @@ func main() {
 		log.Fatal(err)
 	}
 	for {
+		// Create a new item
+		createResp, err := client.CreateItem(context.Background(), &item.CreateItemReq{
+			Name:                     "Test Item",
+			Category:                 lo.ToPtr("Test Category"),
+			BuyDate:                  lo.ToPtr("2024-03-20"),
+			BuyPrice:                 lo.ToPtr(99.99),
+			UsageFrequencyPeriodDay:  lo.ToPtr(int32(7)),
+			UsageFrequencyPeriodTime: lo.ToPtr(int32(3)),
+		})
+		if err != nil {
+			log.Fatal(err)
+		}
+
 		resp, err := client.GetItem(context.Background(), &item.GetItemReq{
-			ItemId: 22,
+			ItemId: createResp.Item.ItemId,
 		})
 		if err != nil {
 			log.Fatal(err)

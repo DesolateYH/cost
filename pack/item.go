@@ -14,21 +14,21 @@ func Item(model *model.Item) *item.Item {
 	category := model.Category
 	buyDate := model.BuyDate.Format("2006-01-02 15:04:05")
 	buyPrice := model.BuyPrice
-	usageFrequencyPeriodDay := int32(model.UsageFrequencyPeriodDay)
-	usageFrequencyPeriodTime := int32(model.UsageFrequencyPeriodTime)
-	columnName := int32(model.ColumnName)
+	usageFrequencyPeriodDay := model.UsageFrequencyPeriodDay
+	usageFrequencyPeriodTime := model.UsageFrequencyPeriodTime
+	columnName := model.ColumnName
 	updatedAt := model.UpdatedAt.Format("2006-01-02 15:04:05")
 	createdAt := model.CreatedAt.Format("2006-01-02 15:04:05")
 
 	return &item.Item{
 		ItemId:                   int32(model.ItemID),
 		Name:                     &name,
-		Category:                 &category,
+		Category:                 category,
 		BuyDate:                  &buyDate,
-		BuyPrice:                 &buyPrice,
-		UsageFrequencyPeriodDay:  &usageFrequencyPeriodDay,
-		UsageFrequencyPeriodTime: &usageFrequencyPeriodTime,
-		ColumnName:               &columnName,
+		BuyPrice:                 buyPrice,
+		UsageFrequencyPeriodDay:  usageFrequencyPeriodDay,
+		UsageFrequencyPeriodTime: usageFrequencyPeriodTime,
+		ColumnName:               columnName,
 		UpdatedAt:                &updatedAt,
 		CreatedAt:                &createdAt,
 	}

@@ -1021,56 +1021,56 @@ func (p *GetItemReq) Field1DeepEqual(src int32) bool {
 	return true
 }
 
-type GetItemResp struct {
+type ItemResp struct {
 	Item     *Item          `thrift:"item,1" frugal:"1,default,Item" json:"item"`
 	BaseResp *base.BaseResp `thrift:"baseResp,255" frugal:"255,default,base.BaseResp" json:"baseResp"`
 }
 
-func NewGetItemResp() *GetItemResp {
-	return &GetItemResp{}
+func NewItemResp() *ItemResp {
+	return &ItemResp{}
 }
 
-func (p *GetItemResp) InitDefault() {
+func (p *ItemResp) InitDefault() {
 }
 
-var GetItemResp_Item_DEFAULT *Item
+var ItemResp_Item_DEFAULT *Item
 
-func (p *GetItemResp) GetItem() (v *Item) {
+func (p *ItemResp) GetItem() (v *Item) {
 	if !p.IsSetItem() {
-		return GetItemResp_Item_DEFAULT
+		return ItemResp_Item_DEFAULT
 	}
 	return p.Item
 }
 
-var GetItemResp_BaseResp_DEFAULT *base.BaseResp
+var ItemResp_BaseResp_DEFAULT *base.BaseResp
 
-func (p *GetItemResp) GetBaseResp() (v *base.BaseResp) {
+func (p *ItemResp) GetBaseResp() (v *base.BaseResp) {
 	if !p.IsSetBaseResp() {
-		return GetItemResp_BaseResp_DEFAULT
+		return ItemResp_BaseResp_DEFAULT
 	}
 	return p.BaseResp
 }
-func (p *GetItemResp) SetItem(val *Item) {
+func (p *ItemResp) SetItem(val *Item) {
 	p.Item = val
 }
-func (p *GetItemResp) SetBaseResp(val *base.BaseResp) {
+func (p *ItemResp) SetBaseResp(val *base.BaseResp) {
 	p.BaseResp = val
 }
 
-var fieldIDToName_GetItemResp = map[int16]string{
+var fieldIDToName_ItemResp = map[int16]string{
 	1:   "item",
 	255: "baseResp",
 }
 
-func (p *GetItemResp) IsSetItem() bool {
+func (p *ItemResp) IsSetItem() bool {
 	return p.Item != nil
 }
 
-func (p *GetItemResp) IsSetBaseResp() bool {
+func (p *ItemResp) IsSetBaseResp() bool {
 	return p.BaseResp != nil
 }
 
-func (p *GetItemResp) Read(iprot thrift.TProtocol) (err error) {
+func (p *ItemResp) Read(iprot thrift.TProtocol) (err error) {
 
 	var fieldTypeId thrift.TType
 	var fieldId int16
@@ -1124,7 +1124,7 @@ ReadStructBeginError:
 ReadFieldBeginError:
 	return thrift.PrependError(fmt.Sprintf("%T read field %d begin error: ", p, fieldId), err)
 ReadFieldError:
-	return thrift.PrependError(fmt.Sprintf("%T read field %d '%s' error: ", p, fieldId, fieldIDToName_GetItemResp[fieldId]), err)
+	return thrift.PrependError(fmt.Sprintf("%T read field %d '%s' error: ", p, fieldId, fieldIDToName_ItemResp[fieldId]), err)
 SkipFieldError:
 	return thrift.PrependError(fmt.Sprintf("%T field %d skip type %d error: ", p, fieldId, fieldTypeId), err)
 
@@ -1134,7 +1134,7 @@ ReadStructEndError:
 	return thrift.PrependError(fmt.Sprintf("%T read struct end error: ", p), err)
 }
 
-func (p *GetItemResp) ReadField1(iprot thrift.TProtocol) error {
+func (p *ItemResp) ReadField1(iprot thrift.TProtocol) error {
 	_field := NewItem()
 	if err := _field.Read(iprot); err != nil {
 		return err
@@ -1142,7 +1142,7 @@ func (p *GetItemResp) ReadField1(iprot thrift.TProtocol) error {
 	p.Item = _field
 	return nil
 }
-func (p *GetItemResp) ReadField255(iprot thrift.TProtocol) error {
+func (p *ItemResp) ReadField255(iprot thrift.TProtocol) error {
 	_field := base.NewBaseResp()
 	if err := _field.Read(iprot); err != nil {
 		return err
@@ -1151,10 +1151,10 @@ func (p *GetItemResp) ReadField255(iprot thrift.TProtocol) error {
 	return nil
 }
 
-func (p *GetItemResp) Write(oprot thrift.TProtocol) (err error) {
+func (p *ItemResp) Write(oprot thrift.TProtocol) (err error) {
 
 	var fieldId int16
-	if err = oprot.WriteStructBegin("GetItemResp"); err != nil {
+	if err = oprot.WriteStructBegin("ItemResp"); err != nil {
 		goto WriteStructBeginError
 	}
 	if p != nil {
@@ -1184,7 +1184,7 @@ WriteStructEndError:
 	return thrift.PrependError(fmt.Sprintf("%T write struct end error: ", p), err)
 }
 
-func (p *GetItemResp) writeField1(oprot thrift.TProtocol) (err error) {
+func (p *ItemResp) writeField1(oprot thrift.TProtocol) (err error) {
 	if err = oprot.WriteFieldBegin("item", thrift.STRUCT, 1); err != nil {
 		goto WriteFieldBeginError
 	}
@@ -1201,7 +1201,7 @@ WriteFieldEndError:
 	return thrift.PrependError(fmt.Sprintf("%T write field 1 end error: ", p), err)
 }
 
-func (p *GetItemResp) writeField255(oprot thrift.TProtocol) (err error) {
+func (p *ItemResp) writeField255(oprot thrift.TProtocol) (err error) {
 	if err = oprot.WriteFieldBegin("baseResp", thrift.STRUCT, 255); err != nil {
 		goto WriteFieldBeginError
 	}
@@ -1218,15 +1218,15 @@ WriteFieldEndError:
 	return thrift.PrependError(fmt.Sprintf("%T write field 255 end error: ", p), err)
 }
 
-func (p *GetItemResp) String() string {
+func (p *ItemResp) String() string {
 	if p == nil {
 		return "<nil>"
 	}
-	return fmt.Sprintf("GetItemResp(%+v)", *p)
+	return fmt.Sprintf("ItemResp(%+v)", *p)
 
 }
 
-func (p *GetItemResp) DeepEqual(ano *GetItemResp) bool {
+func (p *ItemResp) DeepEqual(ano *ItemResp) bool {
 	if p == ano {
 		return true
 	} else if p == nil || ano == nil {
@@ -1241,14 +1241,14 @@ func (p *GetItemResp) DeepEqual(ano *GetItemResp) bool {
 	return true
 }
 
-func (p *GetItemResp) Field1DeepEqual(src *Item) bool {
+func (p *ItemResp) Field1DeepEqual(src *Item) bool {
 
 	if !p.Item.DeepEqual(src) {
 		return false
 	}
 	return true
 }
-func (p *GetItemResp) Field255DeepEqual(src *base.BaseResp) bool {
+func (p *ItemResp) Field255DeepEqual(src *base.BaseResp) bool {
 
 	if !p.BaseResp.DeepEqual(src) {
 		return false
@@ -1256,8 +1256,1331 @@ func (p *GetItemResp) Field255DeepEqual(src *base.BaseResp) bool {
 	return true
 }
 
+type CreateItemReq struct {
+	Name                     string   `thrift:"name,1,required" frugal:"1,required,string" json:"name"`
+	Category                 *string  `thrift:"category,2,optional" frugal:"2,optional,string" json:"category,omitempty"`
+	BuyDate                  *string  `thrift:"buy_date,3,optional" frugal:"3,optional,string" json:"buy_date,omitempty"`
+	BuyPrice                 *float64 `thrift:"buy_price,4,optional" frugal:"4,optional,double" json:"buy_price,omitempty"`
+	UsageFrequencyPeriodDay  *int32   `thrift:"usage_frequency_period_day,5,optional" frugal:"5,optional,i32" json:"usage_frequency_period_day,omitempty"`
+	UsageFrequencyPeriodTime *int32   `thrift:"usage_frequency_period_time,6,optional" frugal:"6,optional,i32" json:"usage_frequency_period_time,omitempty"`
+	ColumnName               *int32   `thrift:"column_name,7,optional" frugal:"7,optional,i32" json:"column_name,omitempty"`
+}
+
+func NewCreateItemReq() *CreateItemReq {
+	return &CreateItemReq{}
+}
+
+func (p *CreateItemReq) InitDefault() {
+}
+
+func (p *CreateItemReq) GetName() (v string) {
+	return p.Name
+}
+
+var CreateItemReq_Category_DEFAULT string
+
+func (p *CreateItemReq) GetCategory() (v string) {
+	if !p.IsSetCategory() {
+		return CreateItemReq_Category_DEFAULT
+	}
+	return *p.Category
+}
+
+var CreateItemReq_BuyDate_DEFAULT string
+
+func (p *CreateItemReq) GetBuyDate() (v string) {
+	if !p.IsSetBuyDate() {
+		return CreateItemReq_BuyDate_DEFAULT
+	}
+	return *p.BuyDate
+}
+
+var CreateItemReq_BuyPrice_DEFAULT float64
+
+func (p *CreateItemReq) GetBuyPrice() (v float64) {
+	if !p.IsSetBuyPrice() {
+		return CreateItemReq_BuyPrice_DEFAULT
+	}
+	return *p.BuyPrice
+}
+
+var CreateItemReq_UsageFrequencyPeriodDay_DEFAULT int32
+
+func (p *CreateItemReq) GetUsageFrequencyPeriodDay() (v int32) {
+	if !p.IsSetUsageFrequencyPeriodDay() {
+		return CreateItemReq_UsageFrequencyPeriodDay_DEFAULT
+	}
+	return *p.UsageFrequencyPeriodDay
+}
+
+var CreateItemReq_UsageFrequencyPeriodTime_DEFAULT int32
+
+func (p *CreateItemReq) GetUsageFrequencyPeriodTime() (v int32) {
+	if !p.IsSetUsageFrequencyPeriodTime() {
+		return CreateItemReq_UsageFrequencyPeriodTime_DEFAULT
+	}
+	return *p.UsageFrequencyPeriodTime
+}
+
+var CreateItemReq_ColumnName_DEFAULT int32
+
+func (p *CreateItemReq) GetColumnName() (v int32) {
+	if !p.IsSetColumnName() {
+		return CreateItemReq_ColumnName_DEFAULT
+	}
+	return *p.ColumnName
+}
+func (p *CreateItemReq) SetName(val string) {
+	p.Name = val
+}
+func (p *CreateItemReq) SetCategory(val *string) {
+	p.Category = val
+}
+func (p *CreateItemReq) SetBuyDate(val *string) {
+	p.BuyDate = val
+}
+func (p *CreateItemReq) SetBuyPrice(val *float64) {
+	p.BuyPrice = val
+}
+func (p *CreateItemReq) SetUsageFrequencyPeriodDay(val *int32) {
+	p.UsageFrequencyPeriodDay = val
+}
+func (p *CreateItemReq) SetUsageFrequencyPeriodTime(val *int32) {
+	p.UsageFrequencyPeriodTime = val
+}
+func (p *CreateItemReq) SetColumnName(val *int32) {
+	p.ColumnName = val
+}
+
+var fieldIDToName_CreateItemReq = map[int16]string{
+	1: "name",
+	2: "category",
+	3: "buy_date",
+	4: "buy_price",
+	5: "usage_frequency_period_day",
+	6: "usage_frequency_period_time",
+	7: "column_name",
+}
+
+func (p *CreateItemReq) IsSetCategory() bool {
+	return p.Category != nil
+}
+
+func (p *CreateItemReq) IsSetBuyDate() bool {
+	return p.BuyDate != nil
+}
+
+func (p *CreateItemReq) IsSetBuyPrice() bool {
+	return p.BuyPrice != nil
+}
+
+func (p *CreateItemReq) IsSetUsageFrequencyPeriodDay() bool {
+	return p.UsageFrequencyPeriodDay != nil
+}
+
+func (p *CreateItemReq) IsSetUsageFrequencyPeriodTime() bool {
+	return p.UsageFrequencyPeriodTime != nil
+}
+
+func (p *CreateItemReq) IsSetColumnName() bool {
+	return p.ColumnName != nil
+}
+
+func (p *CreateItemReq) Read(iprot thrift.TProtocol) (err error) {
+
+	var fieldTypeId thrift.TType
+	var fieldId int16
+	var issetName bool = false
+
+	if _, err = iprot.ReadStructBegin(); err != nil {
+		goto ReadStructBeginError
+	}
+
+	for {
+		_, fieldTypeId, fieldId, err = iprot.ReadFieldBegin()
+		if err != nil {
+			goto ReadFieldBeginError
+		}
+		if fieldTypeId == thrift.STOP {
+			break
+		}
+
+		switch fieldId {
+		case 1:
+			if fieldTypeId == thrift.STRING {
+				if err = p.ReadField1(iprot); err != nil {
+					goto ReadFieldError
+				}
+				issetName = true
+			} else if err = iprot.Skip(fieldTypeId); err != nil {
+				goto SkipFieldError
+			}
+		case 2:
+			if fieldTypeId == thrift.STRING {
+				if err = p.ReadField2(iprot); err != nil {
+					goto ReadFieldError
+				}
+			} else if err = iprot.Skip(fieldTypeId); err != nil {
+				goto SkipFieldError
+			}
+		case 3:
+			if fieldTypeId == thrift.STRING {
+				if err = p.ReadField3(iprot); err != nil {
+					goto ReadFieldError
+				}
+			} else if err = iprot.Skip(fieldTypeId); err != nil {
+				goto SkipFieldError
+			}
+		case 4:
+			if fieldTypeId == thrift.DOUBLE {
+				if err = p.ReadField4(iprot); err != nil {
+					goto ReadFieldError
+				}
+			} else if err = iprot.Skip(fieldTypeId); err != nil {
+				goto SkipFieldError
+			}
+		case 5:
+			if fieldTypeId == thrift.I32 {
+				if err = p.ReadField5(iprot); err != nil {
+					goto ReadFieldError
+				}
+			} else if err = iprot.Skip(fieldTypeId); err != nil {
+				goto SkipFieldError
+			}
+		case 6:
+			if fieldTypeId == thrift.I32 {
+				if err = p.ReadField6(iprot); err != nil {
+					goto ReadFieldError
+				}
+			} else if err = iprot.Skip(fieldTypeId); err != nil {
+				goto SkipFieldError
+			}
+		case 7:
+			if fieldTypeId == thrift.I32 {
+				if err = p.ReadField7(iprot); err != nil {
+					goto ReadFieldError
+				}
+			} else if err = iprot.Skip(fieldTypeId); err != nil {
+				goto SkipFieldError
+			}
+		default:
+			if err = iprot.Skip(fieldTypeId); err != nil {
+				goto SkipFieldError
+			}
+		}
+		if err = iprot.ReadFieldEnd(); err != nil {
+			goto ReadFieldEndError
+		}
+	}
+	if err = iprot.ReadStructEnd(); err != nil {
+		goto ReadStructEndError
+	}
+
+	if !issetName {
+		fieldId = 1
+		goto RequiredFieldNotSetError
+	}
+	return nil
+ReadStructBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T read struct begin error: ", p), err)
+ReadFieldBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T read field %d begin error: ", p, fieldId), err)
+ReadFieldError:
+	return thrift.PrependError(fmt.Sprintf("%T read field %d '%s' error: ", p, fieldId, fieldIDToName_CreateItemReq[fieldId]), err)
+SkipFieldError:
+	return thrift.PrependError(fmt.Sprintf("%T field %d skip type %d error: ", p, fieldId, fieldTypeId), err)
+
+ReadFieldEndError:
+	return thrift.PrependError(fmt.Sprintf("%T read field end error", p), err)
+ReadStructEndError:
+	return thrift.PrependError(fmt.Sprintf("%T read struct end error: ", p), err)
+RequiredFieldNotSetError:
+	return thrift.NewTProtocolExceptionWithType(thrift.INVALID_DATA, fmt.Errorf("required field %s is not set", fieldIDToName_CreateItemReq[fieldId]))
+}
+
+func (p *CreateItemReq) ReadField1(iprot thrift.TProtocol) error {
+
+	var _field string
+	if v, err := iprot.ReadString(); err != nil {
+		return err
+	} else {
+		_field = v
+	}
+	p.Name = _field
+	return nil
+}
+func (p *CreateItemReq) ReadField2(iprot thrift.TProtocol) error {
+
+	var _field *string
+	if v, err := iprot.ReadString(); err != nil {
+		return err
+	} else {
+		_field = &v
+	}
+	p.Category = _field
+	return nil
+}
+func (p *CreateItemReq) ReadField3(iprot thrift.TProtocol) error {
+
+	var _field *string
+	if v, err := iprot.ReadString(); err != nil {
+		return err
+	} else {
+		_field = &v
+	}
+	p.BuyDate = _field
+	return nil
+}
+func (p *CreateItemReq) ReadField4(iprot thrift.TProtocol) error {
+
+	var _field *float64
+	if v, err := iprot.ReadDouble(); err != nil {
+		return err
+	} else {
+		_field = &v
+	}
+	p.BuyPrice = _field
+	return nil
+}
+func (p *CreateItemReq) ReadField5(iprot thrift.TProtocol) error {
+
+	var _field *int32
+	if v, err := iprot.ReadI32(); err != nil {
+		return err
+	} else {
+		_field = &v
+	}
+	p.UsageFrequencyPeriodDay = _field
+	return nil
+}
+func (p *CreateItemReq) ReadField6(iprot thrift.TProtocol) error {
+
+	var _field *int32
+	if v, err := iprot.ReadI32(); err != nil {
+		return err
+	} else {
+		_field = &v
+	}
+	p.UsageFrequencyPeriodTime = _field
+	return nil
+}
+func (p *CreateItemReq) ReadField7(iprot thrift.TProtocol) error {
+
+	var _field *int32
+	if v, err := iprot.ReadI32(); err != nil {
+		return err
+	} else {
+		_field = &v
+	}
+	p.ColumnName = _field
+	return nil
+}
+
+func (p *CreateItemReq) Write(oprot thrift.TProtocol) (err error) {
+
+	var fieldId int16
+	if err = oprot.WriteStructBegin("CreateItemReq"); err != nil {
+		goto WriteStructBeginError
+	}
+	if p != nil {
+		if err = p.writeField1(oprot); err != nil {
+			fieldId = 1
+			goto WriteFieldError
+		}
+		if err = p.writeField2(oprot); err != nil {
+			fieldId = 2
+			goto WriteFieldError
+		}
+		if err = p.writeField3(oprot); err != nil {
+			fieldId = 3
+			goto WriteFieldError
+		}
+		if err = p.writeField4(oprot); err != nil {
+			fieldId = 4
+			goto WriteFieldError
+		}
+		if err = p.writeField5(oprot); err != nil {
+			fieldId = 5
+			goto WriteFieldError
+		}
+		if err = p.writeField6(oprot); err != nil {
+			fieldId = 6
+			goto WriteFieldError
+		}
+		if err = p.writeField7(oprot); err != nil {
+			fieldId = 7
+			goto WriteFieldError
+		}
+	}
+	if err = oprot.WriteFieldStop(); err != nil {
+		goto WriteFieldStopError
+	}
+	if err = oprot.WriteStructEnd(); err != nil {
+		goto WriteStructEndError
+	}
+	return nil
+WriteStructBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T write struct begin error: ", p), err)
+WriteFieldError:
+	return thrift.PrependError(fmt.Sprintf("%T write field %d error: ", p, fieldId), err)
+WriteFieldStopError:
+	return thrift.PrependError(fmt.Sprintf("%T write field stop error: ", p), err)
+WriteStructEndError:
+	return thrift.PrependError(fmt.Sprintf("%T write struct end error: ", p), err)
+}
+
+func (p *CreateItemReq) writeField1(oprot thrift.TProtocol) (err error) {
+	if err = oprot.WriteFieldBegin("name", thrift.STRING, 1); err != nil {
+		goto WriteFieldBeginError
+	}
+	if err := oprot.WriteString(p.Name); err != nil {
+		return err
+	}
+	if err = oprot.WriteFieldEnd(); err != nil {
+		goto WriteFieldEndError
+	}
+	return nil
+WriteFieldBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 1 begin error: ", p), err)
+WriteFieldEndError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 1 end error: ", p), err)
+}
+
+func (p *CreateItemReq) writeField2(oprot thrift.TProtocol) (err error) {
+	if p.IsSetCategory() {
+		if err = oprot.WriteFieldBegin("category", thrift.STRING, 2); err != nil {
+			goto WriteFieldBeginError
+		}
+		if err := oprot.WriteString(*p.Category); err != nil {
+			return err
+		}
+		if err = oprot.WriteFieldEnd(); err != nil {
+			goto WriteFieldEndError
+		}
+	}
+	return nil
+WriteFieldBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 2 begin error: ", p), err)
+WriteFieldEndError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 2 end error: ", p), err)
+}
+
+func (p *CreateItemReq) writeField3(oprot thrift.TProtocol) (err error) {
+	if p.IsSetBuyDate() {
+		if err = oprot.WriteFieldBegin("buy_date", thrift.STRING, 3); err != nil {
+			goto WriteFieldBeginError
+		}
+		if err := oprot.WriteString(*p.BuyDate); err != nil {
+			return err
+		}
+		if err = oprot.WriteFieldEnd(); err != nil {
+			goto WriteFieldEndError
+		}
+	}
+	return nil
+WriteFieldBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 3 begin error: ", p), err)
+WriteFieldEndError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 3 end error: ", p), err)
+}
+
+func (p *CreateItemReq) writeField4(oprot thrift.TProtocol) (err error) {
+	if p.IsSetBuyPrice() {
+		if err = oprot.WriteFieldBegin("buy_price", thrift.DOUBLE, 4); err != nil {
+			goto WriteFieldBeginError
+		}
+		if err := oprot.WriteDouble(*p.BuyPrice); err != nil {
+			return err
+		}
+		if err = oprot.WriteFieldEnd(); err != nil {
+			goto WriteFieldEndError
+		}
+	}
+	return nil
+WriteFieldBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 4 begin error: ", p), err)
+WriteFieldEndError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 4 end error: ", p), err)
+}
+
+func (p *CreateItemReq) writeField5(oprot thrift.TProtocol) (err error) {
+	if p.IsSetUsageFrequencyPeriodDay() {
+		if err = oprot.WriteFieldBegin("usage_frequency_period_day", thrift.I32, 5); err != nil {
+			goto WriteFieldBeginError
+		}
+		if err := oprot.WriteI32(*p.UsageFrequencyPeriodDay); err != nil {
+			return err
+		}
+		if err = oprot.WriteFieldEnd(); err != nil {
+			goto WriteFieldEndError
+		}
+	}
+	return nil
+WriteFieldBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 5 begin error: ", p), err)
+WriteFieldEndError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 5 end error: ", p), err)
+}
+
+func (p *CreateItemReq) writeField6(oprot thrift.TProtocol) (err error) {
+	if p.IsSetUsageFrequencyPeriodTime() {
+		if err = oprot.WriteFieldBegin("usage_frequency_period_time", thrift.I32, 6); err != nil {
+			goto WriteFieldBeginError
+		}
+		if err := oprot.WriteI32(*p.UsageFrequencyPeriodTime); err != nil {
+			return err
+		}
+		if err = oprot.WriteFieldEnd(); err != nil {
+			goto WriteFieldEndError
+		}
+	}
+	return nil
+WriteFieldBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 6 begin error: ", p), err)
+WriteFieldEndError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 6 end error: ", p), err)
+}
+
+func (p *CreateItemReq) writeField7(oprot thrift.TProtocol) (err error) {
+	if p.IsSetColumnName() {
+		if err = oprot.WriteFieldBegin("column_name", thrift.I32, 7); err != nil {
+			goto WriteFieldBeginError
+		}
+		if err := oprot.WriteI32(*p.ColumnName); err != nil {
+			return err
+		}
+		if err = oprot.WriteFieldEnd(); err != nil {
+			goto WriteFieldEndError
+		}
+	}
+	return nil
+WriteFieldBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 7 begin error: ", p), err)
+WriteFieldEndError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 7 end error: ", p), err)
+}
+
+func (p *CreateItemReq) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	return fmt.Sprintf("CreateItemReq(%+v)", *p)
+
+}
+
+func (p *CreateItemReq) DeepEqual(ano *CreateItemReq) bool {
+	if p == ano {
+		return true
+	} else if p == nil || ano == nil {
+		return false
+	}
+	if !p.Field1DeepEqual(ano.Name) {
+		return false
+	}
+	if !p.Field2DeepEqual(ano.Category) {
+		return false
+	}
+	if !p.Field3DeepEqual(ano.BuyDate) {
+		return false
+	}
+	if !p.Field4DeepEqual(ano.BuyPrice) {
+		return false
+	}
+	if !p.Field5DeepEqual(ano.UsageFrequencyPeriodDay) {
+		return false
+	}
+	if !p.Field6DeepEqual(ano.UsageFrequencyPeriodTime) {
+		return false
+	}
+	if !p.Field7DeepEqual(ano.ColumnName) {
+		return false
+	}
+	return true
+}
+
+func (p *CreateItemReq) Field1DeepEqual(src string) bool {
+
+	if strings.Compare(p.Name, src) != 0 {
+		return false
+	}
+	return true
+}
+func (p *CreateItemReq) Field2DeepEqual(src *string) bool {
+
+	if p.Category == src {
+		return true
+	} else if p.Category == nil || src == nil {
+		return false
+	}
+	if strings.Compare(*p.Category, *src) != 0 {
+		return false
+	}
+	return true
+}
+func (p *CreateItemReq) Field3DeepEqual(src *string) bool {
+
+	if p.BuyDate == src {
+		return true
+	} else if p.BuyDate == nil || src == nil {
+		return false
+	}
+	if strings.Compare(*p.BuyDate, *src) != 0 {
+		return false
+	}
+	return true
+}
+func (p *CreateItemReq) Field4DeepEqual(src *float64) bool {
+
+	if p.BuyPrice == src {
+		return true
+	} else if p.BuyPrice == nil || src == nil {
+		return false
+	}
+	if *p.BuyPrice != *src {
+		return false
+	}
+	return true
+}
+func (p *CreateItemReq) Field5DeepEqual(src *int32) bool {
+
+	if p.UsageFrequencyPeriodDay == src {
+		return true
+	} else if p.UsageFrequencyPeriodDay == nil || src == nil {
+		return false
+	}
+	if *p.UsageFrequencyPeriodDay != *src {
+		return false
+	}
+	return true
+}
+func (p *CreateItemReq) Field6DeepEqual(src *int32) bool {
+
+	if p.UsageFrequencyPeriodTime == src {
+		return true
+	} else if p.UsageFrequencyPeriodTime == nil || src == nil {
+		return false
+	}
+	if *p.UsageFrequencyPeriodTime != *src {
+		return false
+	}
+	return true
+}
+func (p *CreateItemReq) Field7DeepEqual(src *int32) bool {
+
+	if p.ColumnName == src {
+		return true
+	} else if p.ColumnName == nil || src == nil {
+		return false
+	}
+	if *p.ColumnName != *src {
+		return false
+	}
+	return true
+}
+
+type UpdateItemReq struct {
+	ItemId                   int32    `thrift:"item_id,1,required" frugal:"1,required,i32" json:"item_id"`
+	Name                     *string  `thrift:"name,2,optional" frugal:"2,optional,string" json:"name,omitempty"`
+	Category                 *string  `thrift:"category,3,optional" frugal:"3,optional,string" json:"category,omitempty"`
+	BuyDate                  *string  `thrift:"buy_date,4,optional" frugal:"4,optional,string" json:"buy_date,omitempty"`
+	BuyPrice                 *float64 `thrift:"buy_price,5,optional" frugal:"5,optional,double" json:"buy_price,omitempty"`
+	UsageFrequencyPeriodDay  *int32   `thrift:"usage_frequency_period_day,6,optional" frugal:"6,optional,i32" json:"usage_frequency_period_day,omitempty"`
+	UsageFrequencyPeriodTime *int32   `thrift:"usage_frequency_period_time,7,optional" frugal:"7,optional,i32" json:"usage_frequency_period_time,omitempty"`
+	ColumnName               *int32   `thrift:"column_name,8,optional" frugal:"8,optional,i32" json:"column_name,omitempty"`
+}
+
+func NewUpdateItemReq() *UpdateItemReq {
+	return &UpdateItemReq{}
+}
+
+func (p *UpdateItemReq) InitDefault() {
+}
+
+func (p *UpdateItemReq) GetItemId() (v int32) {
+	return p.ItemId
+}
+
+var UpdateItemReq_Name_DEFAULT string
+
+func (p *UpdateItemReq) GetName() (v string) {
+	if !p.IsSetName() {
+		return UpdateItemReq_Name_DEFAULT
+	}
+	return *p.Name
+}
+
+var UpdateItemReq_Category_DEFAULT string
+
+func (p *UpdateItemReq) GetCategory() (v string) {
+	if !p.IsSetCategory() {
+		return UpdateItemReq_Category_DEFAULT
+	}
+	return *p.Category
+}
+
+var UpdateItemReq_BuyDate_DEFAULT string
+
+func (p *UpdateItemReq) GetBuyDate() (v string) {
+	if !p.IsSetBuyDate() {
+		return UpdateItemReq_BuyDate_DEFAULT
+	}
+	return *p.BuyDate
+}
+
+var UpdateItemReq_BuyPrice_DEFAULT float64
+
+func (p *UpdateItemReq) GetBuyPrice() (v float64) {
+	if !p.IsSetBuyPrice() {
+		return UpdateItemReq_BuyPrice_DEFAULT
+	}
+	return *p.BuyPrice
+}
+
+var UpdateItemReq_UsageFrequencyPeriodDay_DEFAULT int32
+
+func (p *UpdateItemReq) GetUsageFrequencyPeriodDay() (v int32) {
+	if !p.IsSetUsageFrequencyPeriodDay() {
+		return UpdateItemReq_UsageFrequencyPeriodDay_DEFAULT
+	}
+	return *p.UsageFrequencyPeriodDay
+}
+
+var UpdateItemReq_UsageFrequencyPeriodTime_DEFAULT int32
+
+func (p *UpdateItemReq) GetUsageFrequencyPeriodTime() (v int32) {
+	if !p.IsSetUsageFrequencyPeriodTime() {
+		return UpdateItemReq_UsageFrequencyPeriodTime_DEFAULT
+	}
+	return *p.UsageFrequencyPeriodTime
+}
+
+var UpdateItemReq_ColumnName_DEFAULT int32
+
+func (p *UpdateItemReq) GetColumnName() (v int32) {
+	if !p.IsSetColumnName() {
+		return UpdateItemReq_ColumnName_DEFAULT
+	}
+	return *p.ColumnName
+}
+func (p *UpdateItemReq) SetItemId(val int32) {
+	p.ItemId = val
+}
+func (p *UpdateItemReq) SetName(val *string) {
+	p.Name = val
+}
+func (p *UpdateItemReq) SetCategory(val *string) {
+	p.Category = val
+}
+func (p *UpdateItemReq) SetBuyDate(val *string) {
+	p.BuyDate = val
+}
+func (p *UpdateItemReq) SetBuyPrice(val *float64) {
+	p.BuyPrice = val
+}
+func (p *UpdateItemReq) SetUsageFrequencyPeriodDay(val *int32) {
+	p.UsageFrequencyPeriodDay = val
+}
+func (p *UpdateItemReq) SetUsageFrequencyPeriodTime(val *int32) {
+	p.UsageFrequencyPeriodTime = val
+}
+func (p *UpdateItemReq) SetColumnName(val *int32) {
+	p.ColumnName = val
+}
+
+var fieldIDToName_UpdateItemReq = map[int16]string{
+	1: "item_id",
+	2: "name",
+	3: "category",
+	4: "buy_date",
+	5: "buy_price",
+	6: "usage_frequency_period_day",
+	7: "usage_frequency_period_time",
+	8: "column_name",
+}
+
+func (p *UpdateItemReq) IsSetName() bool {
+	return p.Name != nil
+}
+
+func (p *UpdateItemReq) IsSetCategory() bool {
+	return p.Category != nil
+}
+
+func (p *UpdateItemReq) IsSetBuyDate() bool {
+	return p.BuyDate != nil
+}
+
+func (p *UpdateItemReq) IsSetBuyPrice() bool {
+	return p.BuyPrice != nil
+}
+
+func (p *UpdateItemReq) IsSetUsageFrequencyPeriodDay() bool {
+	return p.UsageFrequencyPeriodDay != nil
+}
+
+func (p *UpdateItemReq) IsSetUsageFrequencyPeriodTime() bool {
+	return p.UsageFrequencyPeriodTime != nil
+}
+
+func (p *UpdateItemReq) IsSetColumnName() bool {
+	return p.ColumnName != nil
+}
+
+func (p *UpdateItemReq) Read(iprot thrift.TProtocol) (err error) {
+
+	var fieldTypeId thrift.TType
+	var fieldId int16
+	var issetItemId bool = false
+
+	if _, err = iprot.ReadStructBegin(); err != nil {
+		goto ReadStructBeginError
+	}
+
+	for {
+		_, fieldTypeId, fieldId, err = iprot.ReadFieldBegin()
+		if err != nil {
+			goto ReadFieldBeginError
+		}
+		if fieldTypeId == thrift.STOP {
+			break
+		}
+
+		switch fieldId {
+		case 1:
+			if fieldTypeId == thrift.I32 {
+				if err = p.ReadField1(iprot); err != nil {
+					goto ReadFieldError
+				}
+				issetItemId = true
+			} else if err = iprot.Skip(fieldTypeId); err != nil {
+				goto SkipFieldError
+			}
+		case 2:
+			if fieldTypeId == thrift.STRING {
+				if err = p.ReadField2(iprot); err != nil {
+					goto ReadFieldError
+				}
+			} else if err = iprot.Skip(fieldTypeId); err != nil {
+				goto SkipFieldError
+			}
+		case 3:
+			if fieldTypeId == thrift.STRING {
+				if err = p.ReadField3(iprot); err != nil {
+					goto ReadFieldError
+				}
+			} else if err = iprot.Skip(fieldTypeId); err != nil {
+				goto SkipFieldError
+			}
+		case 4:
+			if fieldTypeId == thrift.STRING {
+				if err = p.ReadField4(iprot); err != nil {
+					goto ReadFieldError
+				}
+			} else if err = iprot.Skip(fieldTypeId); err != nil {
+				goto SkipFieldError
+			}
+		case 5:
+			if fieldTypeId == thrift.DOUBLE {
+				if err = p.ReadField5(iprot); err != nil {
+					goto ReadFieldError
+				}
+			} else if err = iprot.Skip(fieldTypeId); err != nil {
+				goto SkipFieldError
+			}
+		case 6:
+			if fieldTypeId == thrift.I32 {
+				if err = p.ReadField6(iprot); err != nil {
+					goto ReadFieldError
+				}
+			} else if err = iprot.Skip(fieldTypeId); err != nil {
+				goto SkipFieldError
+			}
+		case 7:
+			if fieldTypeId == thrift.I32 {
+				if err = p.ReadField7(iprot); err != nil {
+					goto ReadFieldError
+				}
+			} else if err = iprot.Skip(fieldTypeId); err != nil {
+				goto SkipFieldError
+			}
+		case 8:
+			if fieldTypeId == thrift.I32 {
+				if err = p.ReadField8(iprot); err != nil {
+					goto ReadFieldError
+				}
+			} else if err = iprot.Skip(fieldTypeId); err != nil {
+				goto SkipFieldError
+			}
+		default:
+			if err = iprot.Skip(fieldTypeId); err != nil {
+				goto SkipFieldError
+			}
+		}
+		if err = iprot.ReadFieldEnd(); err != nil {
+			goto ReadFieldEndError
+		}
+	}
+	if err = iprot.ReadStructEnd(); err != nil {
+		goto ReadStructEndError
+	}
+
+	if !issetItemId {
+		fieldId = 1
+		goto RequiredFieldNotSetError
+	}
+	return nil
+ReadStructBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T read struct begin error: ", p), err)
+ReadFieldBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T read field %d begin error: ", p, fieldId), err)
+ReadFieldError:
+	return thrift.PrependError(fmt.Sprintf("%T read field %d '%s' error: ", p, fieldId, fieldIDToName_UpdateItemReq[fieldId]), err)
+SkipFieldError:
+	return thrift.PrependError(fmt.Sprintf("%T field %d skip type %d error: ", p, fieldId, fieldTypeId), err)
+
+ReadFieldEndError:
+	return thrift.PrependError(fmt.Sprintf("%T read field end error", p), err)
+ReadStructEndError:
+	return thrift.PrependError(fmt.Sprintf("%T read struct end error: ", p), err)
+RequiredFieldNotSetError:
+	return thrift.NewTProtocolExceptionWithType(thrift.INVALID_DATA, fmt.Errorf("required field %s is not set", fieldIDToName_UpdateItemReq[fieldId]))
+}
+
+func (p *UpdateItemReq) ReadField1(iprot thrift.TProtocol) error {
+
+	var _field int32
+	if v, err := iprot.ReadI32(); err != nil {
+		return err
+	} else {
+		_field = v
+	}
+	p.ItemId = _field
+	return nil
+}
+func (p *UpdateItemReq) ReadField2(iprot thrift.TProtocol) error {
+
+	var _field *string
+	if v, err := iprot.ReadString(); err != nil {
+		return err
+	} else {
+		_field = &v
+	}
+	p.Name = _field
+	return nil
+}
+func (p *UpdateItemReq) ReadField3(iprot thrift.TProtocol) error {
+
+	var _field *string
+	if v, err := iprot.ReadString(); err != nil {
+		return err
+	} else {
+		_field = &v
+	}
+	p.Category = _field
+	return nil
+}
+func (p *UpdateItemReq) ReadField4(iprot thrift.TProtocol) error {
+
+	var _field *string
+	if v, err := iprot.ReadString(); err != nil {
+		return err
+	} else {
+		_field = &v
+	}
+	p.BuyDate = _field
+	return nil
+}
+func (p *UpdateItemReq) ReadField5(iprot thrift.TProtocol) error {
+
+	var _field *float64
+	if v, err := iprot.ReadDouble(); err != nil {
+		return err
+	} else {
+		_field = &v
+	}
+	p.BuyPrice = _field
+	return nil
+}
+func (p *UpdateItemReq) ReadField6(iprot thrift.TProtocol) error {
+
+	var _field *int32
+	if v, err := iprot.ReadI32(); err != nil {
+		return err
+	} else {
+		_field = &v
+	}
+	p.UsageFrequencyPeriodDay = _field
+	return nil
+}
+func (p *UpdateItemReq) ReadField7(iprot thrift.TProtocol) error {
+
+	var _field *int32
+	if v, err := iprot.ReadI32(); err != nil {
+		return err
+	} else {
+		_field = &v
+	}
+	p.UsageFrequencyPeriodTime = _field
+	return nil
+}
+func (p *UpdateItemReq) ReadField8(iprot thrift.TProtocol) error {
+
+	var _field *int32
+	if v, err := iprot.ReadI32(); err != nil {
+		return err
+	} else {
+		_field = &v
+	}
+	p.ColumnName = _field
+	return nil
+}
+
+func (p *UpdateItemReq) Write(oprot thrift.TProtocol) (err error) {
+
+	var fieldId int16
+	if err = oprot.WriteStructBegin("UpdateItemReq"); err != nil {
+		goto WriteStructBeginError
+	}
+	if p != nil {
+		if err = p.writeField1(oprot); err != nil {
+			fieldId = 1
+			goto WriteFieldError
+		}
+		if err = p.writeField2(oprot); err != nil {
+			fieldId = 2
+			goto WriteFieldError
+		}
+		if err = p.writeField3(oprot); err != nil {
+			fieldId = 3
+			goto WriteFieldError
+		}
+		if err = p.writeField4(oprot); err != nil {
+			fieldId = 4
+			goto WriteFieldError
+		}
+		if err = p.writeField5(oprot); err != nil {
+			fieldId = 5
+			goto WriteFieldError
+		}
+		if err = p.writeField6(oprot); err != nil {
+			fieldId = 6
+			goto WriteFieldError
+		}
+		if err = p.writeField7(oprot); err != nil {
+			fieldId = 7
+			goto WriteFieldError
+		}
+		if err = p.writeField8(oprot); err != nil {
+			fieldId = 8
+			goto WriteFieldError
+		}
+	}
+	if err = oprot.WriteFieldStop(); err != nil {
+		goto WriteFieldStopError
+	}
+	if err = oprot.WriteStructEnd(); err != nil {
+		goto WriteStructEndError
+	}
+	return nil
+WriteStructBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T write struct begin error: ", p), err)
+WriteFieldError:
+	return thrift.PrependError(fmt.Sprintf("%T write field %d error: ", p, fieldId), err)
+WriteFieldStopError:
+	return thrift.PrependError(fmt.Sprintf("%T write field stop error: ", p), err)
+WriteStructEndError:
+	return thrift.PrependError(fmt.Sprintf("%T write struct end error: ", p), err)
+}
+
+func (p *UpdateItemReq) writeField1(oprot thrift.TProtocol) (err error) {
+	if err = oprot.WriteFieldBegin("item_id", thrift.I32, 1); err != nil {
+		goto WriteFieldBeginError
+	}
+	if err := oprot.WriteI32(p.ItemId); err != nil {
+		return err
+	}
+	if err = oprot.WriteFieldEnd(); err != nil {
+		goto WriteFieldEndError
+	}
+	return nil
+WriteFieldBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 1 begin error: ", p), err)
+WriteFieldEndError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 1 end error: ", p), err)
+}
+
+func (p *UpdateItemReq) writeField2(oprot thrift.TProtocol) (err error) {
+	if p.IsSetName() {
+		if err = oprot.WriteFieldBegin("name", thrift.STRING, 2); err != nil {
+			goto WriteFieldBeginError
+		}
+		if err := oprot.WriteString(*p.Name); err != nil {
+			return err
+		}
+		if err = oprot.WriteFieldEnd(); err != nil {
+			goto WriteFieldEndError
+		}
+	}
+	return nil
+WriteFieldBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 2 begin error: ", p), err)
+WriteFieldEndError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 2 end error: ", p), err)
+}
+
+func (p *UpdateItemReq) writeField3(oprot thrift.TProtocol) (err error) {
+	if p.IsSetCategory() {
+		if err = oprot.WriteFieldBegin("category", thrift.STRING, 3); err != nil {
+			goto WriteFieldBeginError
+		}
+		if err := oprot.WriteString(*p.Category); err != nil {
+			return err
+		}
+		if err = oprot.WriteFieldEnd(); err != nil {
+			goto WriteFieldEndError
+		}
+	}
+	return nil
+WriteFieldBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 3 begin error: ", p), err)
+WriteFieldEndError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 3 end error: ", p), err)
+}
+
+func (p *UpdateItemReq) writeField4(oprot thrift.TProtocol) (err error) {
+	if p.IsSetBuyDate() {
+		if err = oprot.WriteFieldBegin("buy_date", thrift.STRING, 4); err != nil {
+			goto WriteFieldBeginError
+		}
+		if err := oprot.WriteString(*p.BuyDate); err != nil {
+			return err
+		}
+		if err = oprot.WriteFieldEnd(); err != nil {
+			goto WriteFieldEndError
+		}
+	}
+	return nil
+WriteFieldBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 4 begin error: ", p), err)
+WriteFieldEndError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 4 end error: ", p), err)
+}
+
+func (p *UpdateItemReq) writeField5(oprot thrift.TProtocol) (err error) {
+	if p.IsSetBuyPrice() {
+		if err = oprot.WriteFieldBegin("buy_price", thrift.DOUBLE, 5); err != nil {
+			goto WriteFieldBeginError
+		}
+		if err := oprot.WriteDouble(*p.BuyPrice); err != nil {
+			return err
+		}
+		if err = oprot.WriteFieldEnd(); err != nil {
+			goto WriteFieldEndError
+		}
+	}
+	return nil
+WriteFieldBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 5 begin error: ", p), err)
+WriteFieldEndError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 5 end error: ", p), err)
+}
+
+func (p *UpdateItemReq) writeField6(oprot thrift.TProtocol) (err error) {
+	if p.IsSetUsageFrequencyPeriodDay() {
+		if err = oprot.WriteFieldBegin("usage_frequency_period_day", thrift.I32, 6); err != nil {
+			goto WriteFieldBeginError
+		}
+		if err := oprot.WriteI32(*p.UsageFrequencyPeriodDay); err != nil {
+			return err
+		}
+		if err = oprot.WriteFieldEnd(); err != nil {
+			goto WriteFieldEndError
+		}
+	}
+	return nil
+WriteFieldBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 6 begin error: ", p), err)
+WriteFieldEndError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 6 end error: ", p), err)
+}
+
+func (p *UpdateItemReq) writeField7(oprot thrift.TProtocol) (err error) {
+	if p.IsSetUsageFrequencyPeriodTime() {
+		if err = oprot.WriteFieldBegin("usage_frequency_period_time", thrift.I32, 7); err != nil {
+			goto WriteFieldBeginError
+		}
+		if err := oprot.WriteI32(*p.UsageFrequencyPeriodTime); err != nil {
+			return err
+		}
+		if err = oprot.WriteFieldEnd(); err != nil {
+			goto WriteFieldEndError
+		}
+	}
+	return nil
+WriteFieldBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 7 begin error: ", p), err)
+WriteFieldEndError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 7 end error: ", p), err)
+}
+
+func (p *UpdateItemReq) writeField8(oprot thrift.TProtocol) (err error) {
+	if p.IsSetColumnName() {
+		if err = oprot.WriteFieldBegin("column_name", thrift.I32, 8); err != nil {
+			goto WriteFieldBeginError
+		}
+		if err := oprot.WriteI32(*p.ColumnName); err != nil {
+			return err
+		}
+		if err = oprot.WriteFieldEnd(); err != nil {
+			goto WriteFieldEndError
+		}
+	}
+	return nil
+WriteFieldBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 8 begin error: ", p), err)
+WriteFieldEndError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 8 end error: ", p), err)
+}
+
+func (p *UpdateItemReq) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	return fmt.Sprintf("UpdateItemReq(%+v)", *p)
+
+}
+
+func (p *UpdateItemReq) DeepEqual(ano *UpdateItemReq) bool {
+	if p == ano {
+		return true
+	} else if p == nil || ano == nil {
+		return false
+	}
+	if !p.Field1DeepEqual(ano.ItemId) {
+		return false
+	}
+	if !p.Field2DeepEqual(ano.Name) {
+		return false
+	}
+	if !p.Field3DeepEqual(ano.Category) {
+		return false
+	}
+	if !p.Field4DeepEqual(ano.BuyDate) {
+		return false
+	}
+	if !p.Field5DeepEqual(ano.BuyPrice) {
+		return false
+	}
+	if !p.Field6DeepEqual(ano.UsageFrequencyPeriodDay) {
+		return false
+	}
+	if !p.Field7DeepEqual(ano.UsageFrequencyPeriodTime) {
+		return false
+	}
+	if !p.Field8DeepEqual(ano.ColumnName) {
+		return false
+	}
+	return true
+}
+
+func (p *UpdateItemReq) Field1DeepEqual(src int32) bool {
+
+	if p.ItemId != src {
+		return false
+	}
+	return true
+}
+func (p *UpdateItemReq) Field2DeepEqual(src *string) bool {
+
+	if p.Name == src {
+		return true
+	} else if p.Name == nil || src == nil {
+		return false
+	}
+	if strings.Compare(*p.Name, *src) != 0 {
+		return false
+	}
+	return true
+}
+func (p *UpdateItemReq) Field3DeepEqual(src *string) bool {
+
+	if p.Category == src {
+		return true
+	} else if p.Category == nil || src == nil {
+		return false
+	}
+	if strings.Compare(*p.Category, *src) != 0 {
+		return false
+	}
+	return true
+}
+func (p *UpdateItemReq) Field4DeepEqual(src *string) bool {
+
+	if p.BuyDate == src {
+		return true
+	} else if p.BuyDate == nil || src == nil {
+		return false
+	}
+	if strings.Compare(*p.BuyDate, *src) != 0 {
+		return false
+	}
+	return true
+}
+func (p *UpdateItemReq) Field5DeepEqual(src *float64) bool {
+
+	if p.BuyPrice == src {
+		return true
+	} else if p.BuyPrice == nil || src == nil {
+		return false
+	}
+	if *p.BuyPrice != *src {
+		return false
+	}
+	return true
+}
+func (p *UpdateItemReq) Field6DeepEqual(src *int32) bool {
+
+	if p.UsageFrequencyPeriodDay == src {
+		return true
+	} else if p.UsageFrequencyPeriodDay == nil || src == nil {
+		return false
+	}
+	if *p.UsageFrequencyPeriodDay != *src {
+		return false
+	}
+	return true
+}
+func (p *UpdateItemReq) Field7DeepEqual(src *int32) bool {
+
+	if p.UsageFrequencyPeriodTime == src {
+		return true
+	} else if p.UsageFrequencyPeriodTime == nil || src == nil {
+		return false
+	}
+	if *p.UsageFrequencyPeriodTime != *src {
+		return false
+	}
+	return true
+}
+func (p *UpdateItemReq) Field8DeepEqual(src *int32) bool {
+
+	if p.ColumnName == src {
+		return true
+	} else if p.ColumnName == nil || src == nil {
+		return false
+	}
+	if *p.ColumnName != *src {
+		return false
+	}
+	return true
+}
+
 type ItemService interface {
-	GetItem(ctx context.Context, req *GetItemReq) (r *GetItemResp, err error)
+	GetItem(ctx context.Context, req *GetItemReq) (r *ItemResp, err error)
+
+	CreateItem(ctx context.Context, req *CreateItemReq) (r *ItemResp, err error)
+
+	UpdateItem(ctx context.Context, req *UpdateItemReq) (r *ItemResp, err error)
 }
 
 type ItemServiceGetItemArgs struct {
@@ -1431,7 +2754,7 @@ func (p *ItemServiceGetItemArgs) Field1DeepEqual(src *GetItemReq) bool {
 }
 
 type ItemServiceGetItemResult struct {
-	Success *GetItemResp `thrift:"success,0,optional" frugal:"0,optional,GetItemResp" json:"success,omitempty"`
+	Success *ItemResp `thrift:"success,0,optional" frugal:"0,optional,ItemResp" json:"success,omitempty"`
 }
 
 func NewItemServiceGetItemResult() *ItemServiceGetItemResult {
@@ -1441,16 +2764,16 @@ func NewItemServiceGetItemResult() *ItemServiceGetItemResult {
 func (p *ItemServiceGetItemResult) InitDefault() {
 }
 
-var ItemServiceGetItemResult_Success_DEFAULT *GetItemResp
+var ItemServiceGetItemResult_Success_DEFAULT *ItemResp
 
-func (p *ItemServiceGetItemResult) GetSuccess() (v *GetItemResp) {
+func (p *ItemServiceGetItemResult) GetSuccess() (v *ItemResp) {
 	if !p.IsSetSuccess() {
 		return ItemServiceGetItemResult_Success_DEFAULT
 	}
 	return p.Success
 }
 func (p *ItemServiceGetItemResult) SetSuccess(x interface{}) {
-	p.Success = x.(*GetItemResp)
+	p.Success = x.(*ItemResp)
 }
 
 var fieldIDToName_ItemServiceGetItemResult = map[int16]string{
@@ -1518,7 +2841,7 @@ ReadStructEndError:
 }
 
 func (p *ItemServiceGetItemResult) ReadField0(iprot thrift.TProtocol) error {
-	_field := NewGetItemResp()
+	_field := NewItemResp()
 	if err := _field.Read(iprot); err != nil {
 		return err
 	}
@@ -1594,7 +2917,691 @@ func (p *ItemServiceGetItemResult) DeepEqual(ano *ItemServiceGetItemResult) bool
 	return true
 }
 
-func (p *ItemServiceGetItemResult) Field0DeepEqual(src *GetItemResp) bool {
+func (p *ItemServiceGetItemResult) Field0DeepEqual(src *ItemResp) bool {
+
+	if !p.Success.DeepEqual(src) {
+		return false
+	}
+	return true
+}
+
+type ItemServiceCreateItemArgs struct {
+	Req *CreateItemReq `thrift:"req,1" frugal:"1,default,CreateItemReq" json:"req"`
+}
+
+func NewItemServiceCreateItemArgs() *ItemServiceCreateItemArgs {
+	return &ItemServiceCreateItemArgs{}
+}
+
+func (p *ItemServiceCreateItemArgs) InitDefault() {
+}
+
+var ItemServiceCreateItemArgs_Req_DEFAULT *CreateItemReq
+
+func (p *ItemServiceCreateItemArgs) GetReq() (v *CreateItemReq) {
+	if !p.IsSetReq() {
+		return ItemServiceCreateItemArgs_Req_DEFAULT
+	}
+	return p.Req
+}
+func (p *ItemServiceCreateItemArgs) SetReq(val *CreateItemReq) {
+	p.Req = val
+}
+
+var fieldIDToName_ItemServiceCreateItemArgs = map[int16]string{
+	1: "req",
+}
+
+func (p *ItemServiceCreateItemArgs) IsSetReq() bool {
+	return p.Req != nil
+}
+
+func (p *ItemServiceCreateItemArgs) Read(iprot thrift.TProtocol) (err error) {
+
+	var fieldTypeId thrift.TType
+	var fieldId int16
+
+	if _, err = iprot.ReadStructBegin(); err != nil {
+		goto ReadStructBeginError
+	}
+
+	for {
+		_, fieldTypeId, fieldId, err = iprot.ReadFieldBegin()
+		if err != nil {
+			goto ReadFieldBeginError
+		}
+		if fieldTypeId == thrift.STOP {
+			break
+		}
+
+		switch fieldId {
+		case 1:
+			if fieldTypeId == thrift.STRUCT {
+				if err = p.ReadField1(iprot); err != nil {
+					goto ReadFieldError
+				}
+			} else if err = iprot.Skip(fieldTypeId); err != nil {
+				goto SkipFieldError
+			}
+		default:
+			if err = iprot.Skip(fieldTypeId); err != nil {
+				goto SkipFieldError
+			}
+		}
+		if err = iprot.ReadFieldEnd(); err != nil {
+			goto ReadFieldEndError
+		}
+	}
+	if err = iprot.ReadStructEnd(); err != nil {
+		goto ReadStructEndError
+	}
+
+	return nil
+ReadStructBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T read struct begin error: ", p), err)
+ReadFieldBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T read field %d begin error: ", p, fieldId), err)
+ReadFieldError:
+	return thrift.PrependError(fmt.Sprintf("%T read field %d '%s' error: ", p, fieldId, fieldIDToName_ItemServiceCreateItemArgs[fieldId]), err)
+SkipFieldError:
+	return thrift.PrependError(fmt.Sprintf("%T field %d skip type %d error: ", p, fieldId, fieldTypeId), err)
+
+ReadFieldEndError:
+	return thrift.PrependError(fmt.Sprintf("%T read field end error", p), err)
+ReadStructEndError:
+	return thrift.PrependError(fmt.Sprintf("%T read struct end error: ", p), err)
+}
+
+func (p *ItemServiceCreateItemArgs) ReadField1(iprot thrift.TProtocol) error {
+	_field := NewCreateItemReq()
+	if err := _field.Read(iprot); err != nil {
+		return err
+	}
+	p.Req = _field
+	return nil
+}
+
+func (p *ItemServiceCreateItemArgs) Write(oprot thrift.TProtocol) (err error) {
+
+	var fieldId int16
+	if err = oprot.WriteStructBegin("createItem_args"); err != nil {
+		goto WriteStructBeginError
+	}
+	if p != nil {
+		if err = p.writeField1(oprot); err != nil {
+			fieldId = 1
+			goto WriteFieldError
+		}
+	}
+	if err = oprot.WriteFieldStop(); err != nil {
+		goto WriteFieldStopError
+	}
+	if err = oprot.WriteStructEnd(); err != nil {
+		goto WriteStructEndError
+	}
+	return nil
+WriteStructBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T write struct begin error: ", p), err)
+WriteFieldError:
+	return thrift.PrependError(fmt.Sprintf("%T write field %d error: ", p, fieldId), err)
+WriteFieldStopError:
+	return thrift.PrependError(fmt.Sprintf("%T write field stop error: ", p), err)
+WriteStructEndError:
+	return thrift.PrependError(fmt.Sprintf("%T write struct end error: ", p), err)
+}
+
+func (p *ItemServiceCreateItemArgs) writeField1(oprot thrift.TProtocol) (err error) {
+	if err = oprot.WriteFieldBegin("req", thrift.STRUCT, 1); err != nil {
+		goto WriteFieldBeginError
+	}
+	if err := p.Req.Write(oprot); err != nil {
+		return err
+	}
+	if err = oprot.WriteFieldEnd(); err != nil {
+		goto WriteFieldEndError
+	}
+	return nil
+WriteFieldBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 1 begin error: ", p), err)
+WriteFieldEndError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 1 end error: ", p), err)
+}
+
+func (p *ItemServiceCreateItemArgs) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	return fmt.Sprintf("ItemServiceCreateItemArgs(%+v)", *p)
+
+}
+
+func (p *ItemServiceCreateItemArgs) DeepEqual(ano *ItemServiceCreateItemArgs) bool {
+	if p == ano {
+		return true
+	} else if p == nil || ano == nil {
+		return false
+	}
+	if !p.Field1DeepEqual(ano.Req) {
+		return false
+	}
+	return true
+}
+
+func (p *ItemServiceCreateItemArgs) Field1DeepEqual(src *CreateItemReq) bool {
+
+	if !p.Req.DeepEqual(src) {
+		return false
+	}
+	return true
+}
+
+type ItemServiceCreateItemResult struct {
+	Success *ItemResp `thrift:"success,0,optional" frugal:"0,optional,ItemResp" json:"success,omitempty"`
+}
+
+func NewItemServiceCreateItemResult() *ItemServiceCreateItemResult {
+	return &ItemServiceCreateItemResult{}
+}
+
+func (p *ItemServiceCreateItemResult) InitDefault() {
+}
+
+var ItemServiceCreateItemResult_Success_DEFAULT *ItemResp
+
+func (p *ItemServiceCreateItemResult) GetSuccess() (v *ItemResp) {
+	if !p.IsSetSuccess() {
+		return ItemServiceCreateItemResult_Success_DEFAULT
+	}
+	return p.Success
+}
+func (p *ItemServiceCreateItemResult) SetSuccess(x interface{}) {
+	p.Success = x.(*ItemResp)
+}
+
+var fieldIDToName_ItemServiceCreateItemResult = map[int16]string{
+	0: "success",
+}
+
+func (p *ItemServiceCreateItemResult) IsSetSuccess() bool {
+	return p.Success != nil
+}
+
+func (p *ItemServiceCreateItemResult) Read(iprot thrift.TProtocol) (err error) {
+
+	var fieldTypeId thrift.TType
+	var fieldId int16
+
+	if _, err = iprot.ReadStructBegin(); err != nil {
+		goto ReadStructBeginError
+	}
+
+	for {
+		_, fieldTypeId, fieldId, err = iprot.ReadFieldBegin()
+		if err != nil {
+			goto ReadFieldBeginError
+		}
+		if fieldTypeId == thrift.STOP {
+			break
+		}
+
+		switch fieldId {
+		case 0:
+			if fieldTypeId == thrift.STRUCT {
+				if err = p.ReadField0(iprot); err != nil {
+					goto ReadFieldError
+				}
+			} else if err = iprot.Skip(fieldTypeId); err != nil {
+				goto SkipFieldError
+			}
+		default:
+			if err = iprot.Skip(fieldTypeId); err != nil {
+				goto SkipFieldError
+			}
+		}
+		if err = iprot.ReadFieldEnd(); err != nil {
+			goto ReadFieldEndError
+		}
+	}
+	if err = iprot.ReadStructEnd(); err != nil {
+		goto ReadStructEndError
+	}
+
+	return nil
+ReadStructBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T read struct begin error: ", p), err)
+ReadFieldBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T read field %d begin error: ", p, fieldId), err)
+ReadFieldError:
+	return thrift.PrependError(fmt.Sprintf("%T read field %d '%s' error: ", p, fieldId, fieldIDToName_ItemServiceCreateItemResult[fieldId]), err)
+SkipFieldError:
+	return thrift.PrependError(fmt.Sprintf("%T field %d skip type %d error: ", p, fieldId, fieldTypeId), err)
+
+ReadFieldEndError:
+	return thrift.PrependError(fmt.Sprintf("%T read field end error", p), err)
+ReadStructEndError:
+	return thrift.PrependError(fmt.Sprintf("%T read struct end error: ", p), err)
+}
+
+func (p *ItemServiceCreateItemResult) ReadField0(iprot thrift.TProtocol) error {
+	_field := NewItemResp()
+	if err := _field.Read(iprot); err != nil {
+		return err
+	}
+	p.Success = _field
+	return nil
+}
+
+func (p *ItemServiceCreateItemResult) Write(oprot thrift.TProtocol) (err error) {
+
+	var fieldId int16
+	if err = oprot.WriteStructBegin("createItem_result"); err != nil {
+		goto WriteStructBeginError
+	}
+	if p != nil {
+		if err = p.writeField0(oprot); err != nil {
+			fieldId = 0
+			goto WriteFieldError
+		}
+	}
+	if err = oprot.WriteFieldStop(); err != nil {
+		goto WriteFieldStopError
+	}
+	if err = oprot.WriteStructEnd(); err != nil {
+		goto WriteStructEndError
+	}
+	return nil
+WriteStructBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T write struct begin error: ", p), err)
+WriteFieldError:
+	return thrift.PrependError(fmt.Sprintf("%T write field %d error: ", p, fieldId), err)
+WriteFieldStopError:
+	return thrift.PrependError(fmt.Sprintf("%T write field stop error: ", p), err)
+WriteStructEndError:
+	return thrift.PrependError(fmt.Sprintf("%T write struct end error: ", p), err)
+}
+
+func (p *ItemServiceCreateItemResult) writeField0(oprot thrift.TProtocol) (err error) {
+	if p.IsSetSuccess() {
+		if err = oprot.WriteFieldBegin("success", thrift.STRUCT, 0); err != nil {
+			goto WriteFieldBeginError
+		}
+		if err := p.Success.Write(oprot); err != nil {
+			return err
+		}
+		if err = oprot.WriteFieldEnd(); err != nil {
+			goto WriteFieldEndError
+		}
+	}
+	return nil
+WriteFieldBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 0 begin error: ", p), err)
+WriteFieldEndError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 0 end error: ", p), err)
+}
+
+func (p *ItemServiceCreateItemResult) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	return fmt.Sprintf("ItemServiceCreateItemResult(%+v)", *p)
+
+}
+
+func (p *ItemServiceCreateItemResult) DeepEqual(ano *ItemServiceCreateItemResult) bool {
+	if p == ano {
+		return true
+	} else if p == nil || ano == nil {
+		return false
+	}
+	if !p.Field0DeepEqual(ano.Success) {
+		return false
+	}
+	return true
+}
+
+func (p *ItemServiceCreateItemResult) Field0DeepEqual(src *ItemResp) bool {
+
+	if !p.Success.DeepEqual(src) {
+		return false
+	}
+	return true
+}
+
+type ItemServiceUpdateItemArgs struct {
+	Req *UpdateItemReq `thrift:"req,1" frugal:"1,default,UpdateItemReq" json:"req"`
+}
+
+func NewItemServiceUpdateItemArgs() *ItemServiceUpdateItemArgs {
+	return &ItemServiceUpdateItemArgs{}
+}
+
+func (p *ItemServiceUpdateItemArgs) InitDefault() {
+}
+
+var ItemServiceUpdateItemArgs_Req_DEFAULT *UpdateItemReq
+
+func (p *ItemServiceUpdateItemArgs) GetReq() (v *UpdateItemReq) {
+	if !p.IsSetReq() {
+		return ItemServiceUpdateItemArgs_Req_DEFAULT
+	}
+	return p.Req
+}
+func (p *ItemServiceUpdateItemArgs) SetReq(val *UpdateItemReq) {
+	p.Req = val
+}
+
+var fieldIDToName_ItemServiceUpdateItemArgs = map[int16]string{
+	1: "req",
+}
+
+func (p *ItemServiceUpdateItemArgs) IsSetReq() bool {
+	return p.Req != nil
+}
+
+func (p *ItemServiceUpdateItemArgs) Read(iprot thrift.TProtocol) (err error) {
+
+	var fieldTypeId thrift.TType
+	var fieldId int16
+
+	if _, err = iprot.ReadStructBegin(); err != nil {
+		goto ReadStructBeginError
+	}
+
+	for {
+		_, fieldTypeId, fieldId, err = iprot.ReadFieldBegin()
+		if err != nil {
+			goto ReadFieldBeginError
+		}
+		if fieldTypeId == thrift.STOP {
+			break
+		}
+
+		switch fieldId {
+		case 1:
+			if fieldTypeId == thrift.STRUCT {
+				if err = p.ReadField1(iprot); err != nil {
+					goto ReadFieldError
+				}
+			} else if err = iprot.Skip(fieldTypeId); err != nil {
+				goto SkipFieldError
+			}
+		default:
+			if err = iprot.Skip(fieldTypeId); err != nil {
+				goto SkipFieldError
+			}
+		}
+		if err = iprot.ReadFieldEnd(); err != nil {
+			goto ReadFieldEndError
+		}
+	}
+	if err = iprot.ReadStructEnd(); err != nil {
+		goto ReadStructEndError
+	}
+
+	return nil
+ReadStructBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T read struct begin error: ", p), err)
+ReadFieldBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T read field %d begin error: ", p, fieldId), err)
+ReadFieldError:
+	return thrift.PrependError(fmt.Sprintf("%T read field %d '%s' error: ", p, fieldId, fieldIDToName_ItemServiceUpdateItemArgs[fieldId]), err)
+SkipFieldError:
+	return thrift.PrependError(fmt.Sprintf("%T field %d skip type %d error: ", p, fieldId, fieldTypeId), err)
+
+ReadFieldEndError:
+	return thrift.PrependError(fmt.Sprintf("%T read field end error", p), err)
+ReadStructEndError:
+	return thrift.PrependError(fmt.Sprintf("%T read struct end error: ", p), err)
+}
+
+func (p *ItemServiceUpdateItemArgs) ReadField1(iprot thrift.TProtocol) error {
+	_field := NewUpdateItemReq()
+	if err := _field.Read(iprot); err != nil {
+		return err
+	}
+	p.Req = _field
+	return nil
+}
+
+func (p *ItemServiceUpdateItemArgs) Write(oprot thrift.TProtocol) (err error) {
+
+	var fieldId int16
+	if err = oprot.WriteStructBegin("updateItem_args"); err != nil {
+		goto WriteStructBeginError
+	}
+	if p != nil {
+		if err = p.writeField1(oprot); err != nil {
+			fieldId = 1
+			goto WriteFieldError
+		}
+	}
+	if err = oprot.WriteFieldStop(); err != nil {
+		goto WriteFieldStopError
+	}
+	if err = oprot.WriteStructEnd(); err != nil {
+		goto WriteStructEndError
+	}
+	return nil
+WriteStructBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T write struct begin error: ", p), err)
+WriteFieldError:
+	return thrift.PrependError(fmt.Sprintf("%T write field %d error: ", p, fieldId), err)
+WriteFieldStopError:
+	return thrift.PrependError(fmt.Sprintf("%T write field stop error: ", p), err)
+WriteStructEndError:
+	return thrift.PrependError(fmt.Sprintf("%T write struct end error: ", p), err)
+}
+
+func (p *ItemServiceUpdateItemArgs) writeField1(oprot thrift.TProtocol) (err error) {
+	if err = oprot.WriteFieldBegin("req", thrift.STRUCT, 1); err != nil {
+		goto WriteFieldBeginError
+	}
+	if err := p.Req.Write(oprot); err != nil {
+		return err
+	}
+	if err = oprot.WriteFieldEnd(); err != nil {
+		goto WriteFieldEndError
+	}
+	return nil
+WriteFieldBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 1 begin error: ", p), err)
+WriteFieldEndError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 1 end error: ", p), err)
+}
+
+func (p *ItemServiceUpdateItemArgs) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	return fmt.Sprintf("ItemServiceUpdateItemArgs(%+v)", *p)
+
+}
+
+func (p *ItemServiceUpdateItemArgs) DeepEqual(ano *ItemServiceUpdateItemArgs) bool {
+	if p == ano {
+		return true
+	} else if p == nil || ano == nil {
+		return false
+	}
+	if !p.Field1DeepEqual(ano.Req) {
+		return false
+	}
+	return true
+}
+
+func (p *ItemServiceUpdateItemArgs) Field1DeepEqual(src *UpdateItemReq) bool {
+
+	if !p.Req.DeepEqual(src) {
+		return false
+	}
+	return true
+}
+
+type ItemServiceUpdateItemResult struct {
+	Success *ItemResp `thrift:"success,0,optional" frugal:"0,optional,ItemResp" json:"success,omitempty"`
+}
+
+func NewItemServiceUpdateItemResult() *ItemServiceUpdateItemResult {
+	return &ItemServiceUpdateItemResult{}
+}
+
+func (p *ItemServiceUpdateItemResult) InitDefault() {
+}
+
+var ItemServiceUpdateItemResult_Success_DEFAULT *ItemResp
+
+func (p *ItemServiceUpdateItemResult) GetSuccess() (v *ItemResp) {
+	if !p.IsSetSuccess() {
+		return ItemServiceUpdateItemResult_Success_DEFAULT
+	}
+	return p.Success
+}
+func (p *ItemServiceUpdateItemResult) SetSuccess(x interface{}) {
+	p.Success = x.(*ItemResp)
+}
+
+var fieldIDToName_ItemServiceUpdateItemResult = map[int16]string{
+	0: "success",
+}
+
+func (p *ItemServiceUpdateItemResult) IsSetSuccess() bool {
+	return p.Success != nil
+}
+
+func (p *ItemServiceUpdateItemResult) Read(iprot thrift.TProtocol) (err error) {
+
+	var fieldTypeId thrift.TType
+	var fieldId int16
+
+	if _, err = iprot.ReadStructBegin(); err != nil {
+		goto ReadStructBeginError
+	}
+
+	for {
+		_, fieldTypeId, fieldId, err = iprot.ReadFieldBegin()
+		if err != nil {
+			goto ReadFieldBeginError
+		}
+		if fieldTypeId == thrift.STOP {
+			break
+		}
+
+		switch fieldId {
+		case 0:
+			if fieldTypeId == thrift.STRUCT {
+				if err = p.ReadField0(iprot); err != nil {
+					goto ReadFieldError
+				}
+			} else if err = iprot.Skip(fieldTypeId); err != nil {
+				goto SkipFieldError
+			}
+		default:
+			if err = iprot.Skip(fieldTypeId); err != nil {
+				goto SkipFieldError
+			}
+		}
+		if err = iprot.ReadFieldEnd(); err != nil {
+			goto ReadFieldEndError
+		}
+	}
+	if err = iprot.ReadStructEnd(); err != nil {
+		goto ReadStructEndError
+	}
+
+	return nil
+ReadStructBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T read struct begin error: ", p), err)
+ReadFieldBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T read field %d begin error: ", p, fieldId), err)
+ReadFieldError:
+	return thrift.PrependError(fmt.Sprintf("%T read field %d '%s' error: ", p, fieldId, fieldIDToName_ItemServiceUpdateItemResult[fieldId]), err)
+SkipFieldError:
+	return thrift.PrependError(fmt.Sprintf("%T field %d skip type %d error: ", p, fieldId, fieldTypeId), err)
+
+ReadFieldEndError:
+	return thrift.PrependError(fmt.Sprintf("%T read field end error", p), err)
+ReadStructEndError:
+	return thrift.PrependError(fmt.Sprintf("%T read struct end error: ", p), err)
+}
+
+func (p *ItemServiceUpdateItemResult) ReadField0(iprot thrift.TProtocol) error {
+	_field := NewItemResp()
+	if err := _field.Read(iprot); err != nil {
+		return err
+	}
+	p.Success = _field
+	return nil
+}
+
+func (p *ItemServiceUpdateItemResult) Write(oprot thrift.TProtocol) (err error) {
+
+	var fieldId int16
+	if err = oprot.WriteStructBegin("updateItem_result"); err != nil {
+		goto WriteStructBeginError
+	}
+	if p != nil {
+		if err = p.writeField0(oprot); err != nil {
+			fieldId = 0
+			goto WriteFieldError
+		}
+	}
+	if err = oprot.WriteFieldStop(); err != nil {
+		goto WriteFieldStopError
+	}
+	if err = oprot.WriteStructEnd(); err != nil {
+		goto WriteStructEndError
+	}
+	return nil
+WriteStructBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T write struct begin error: ", p), err)
+WriteFieldError:
+	return thrift.PrependError(fmt.Sprintf("%T write field %d error: ", p, fieldId), err)
+WriteFieldStopError:
+	return thrift.PrependError(fmt.Sprintf("%T write field stop error: ", p), err)
+WriteStructEndError:
+	return thrift.PrependError(fmt.Sprintf("%T write struct end error: ", p), err)
+}
+
+func (p *ItemServiceUpdateItemResult) writeField0(oprot thrift.TProtocol) (err error) {
+	if p.IsSetSuccess() {
+		if err = oprot.WriteFieldBegin("success", thrift.STRUCT, 0); err != nil {
+			goto WriteFieldBeginError
+		}
+		if err := p.Success.Write(oprot); err != nil {
+			return err
+		}
+		if err = oprot.WriteFieldEnd(); err != nil {
+			goto WriteFieldEndError
+		}
+	}
+	return nil
+WriteFieldBeginError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 0 begin error: ", p), err)
+WriteFieldEndError:
+	return thrift.PrependError(fmt.Sprintf("%T write field 0 end error: ", p), err)
+}
+
+func (p *ItemServiceUpdateItemResult) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	return fmt.Sprintf("ItemServiceUpdateItemResult(%+v)", *p)
+
+}
+
+func (p *ItemServiceUpdateItemResult) DeepEqual(ano *ItemServiceUpdateItemResult) bool {
+	if p == ano {
+		return true
+	} else if p == nil || ano == nil {
+		return false
+	}
+	if !p.Field0DeepEqual(ano.Success) {
+		return false
+	}
+	return true
+}
+
+func (p *ItemServiceUpdateItemResult) Field0DeepEqual(src *ItemResp) bool {
 
 	if !p.Success.DeepEqual(src) {
 		return false
