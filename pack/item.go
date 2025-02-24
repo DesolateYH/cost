@@ -3,6 +3,7 @@ package pack
 import (
 	"cost/kitex_gen/cost/item"
 	"cost/model"
+	"github.com/samber/lo"
 )
 
 func Item(model *model.Item) *item.Item {
@@ -12,24 +13,27 @@ func Item(model *model.Item) *item.Item {
 
 	name := model.Name
 	category := model.Category
-	buyDate := model.BuyDate.Format("2006-01-02 15:04:05")
+
 	buyPrice := model.BuyPrice
 	usageFrequencyPeriodDay := model.UsageFrequencyPeriodDay
 	usageFrequencyPeriodTime := model.UsageFrequencyPeriodTime
-	columnName := model.ColumnName
 	updatedAt := model.UpdatedAt.Format("2006-01-02 15:04:05")
 	createdAt := model.CreatedAt.Format("2006-01-02 15:04:05")
 
-	return &item.Item{
+	packedItem := &item.Item{
 		ItemId:                   int32(model.ItemID),
 		Name:                     &name,
 		Category:                 category,
-		BuyDate:                  &buyDate,
 		BuyPrice:                 buyPrice,
 		UsageFrequencyPeriodDay:  usageFrequencyPeriodDay,
 		UsageFrequencyPeriodTime: usageFrequencyPeriodTime,
-		ColumnName:               columnName,
 		UpdatedAt:                &updatedAt,
 		CreatedAt:                &createdAt,
 	}
+
+	if model.BuyDate != nil {
+		packedItem.BuyDate = lo.ToPtr(model.BuyDate.Format("2006-01-02 15:04:05"))
+	}
+
+	return packedItem
 }

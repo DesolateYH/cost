@@ -13,7 +13,7 @@ import (
 type ItemServiceImpl struct{}
 
 // GetItem implements the ItemServiceImpl interface.
-func (s *ItemServiceImpl) GetItem(ctx context.Context, req *item.GetItemReq) (resp *item.ItemResp, err error) {
+func (s *ItemServiceImpl) GetItem(ctx context.Context, req *item.GetItemReq) (r *item.ItemResp, err error) {
 	i, err := mysql.GetItem(req.ItemId)
 	if err != nil {
 		return nil, err
@@ -25,37 +25,26 @@ func (s *ItemServiceImpl) GetItem(ctx context.Context, req *item.GetItemReq) (re
 }
 
 // CreateItem implements the ItemServiceImpl interface.
-func (s *ItemServiceImpl) CreateItem(ctx context.Context, reqItem *item.CreateItemReq) (resp *item.ItemResp, err error) {
-	var columnName *int
-	if err := mysql.CreateItem([]*model.Item{
-		{
-			Name:                     reqItem.Name,
-			Category:                 reqItem.Category,
-			BuyDate:                  utils.ConvertStringToTime(reqItem.BuyDate),
-			BuyPrice:                 reqItem.BuyPrice,
-			UsageFrequencyPeriodDay:  utils.ConvertInt32ToInt(reqItem.UsageFrequencyPeriodDay),
-			UsageFrequencyPeriodTime: utils.ConvertInt32ToInt(reqItem.UsageFrequencyPeriodTime),
-			ColumnName:               columnName,
-		},
-	}); err != nil {
+func (s *ItemServiceImpl) CreateItem(ctx context.Context, req *item.CreateItemReq) (r *item.ItemResp, err error) {
+	createdItem, err := mysql.CreateItem(&model.Item{
+		Name:                     req.Name,
+		Category:                 req.Category,
+		BuyDate:                  utils.ConvertStringToTime(req.BuyDate),
+		BuyPrice:                 req.BuyPrice,
+		UsageFrequencyPeriodDay:  req.UsageFrequencyPeriodDay,
+		UsageFrequencyPeriodTime: req.UsageFrequencyPeriodTime,
+	})
+	if err != nil {
 		return nil, err
 	}
 	return &item.ItemResp{
-		Item: pack.Item(&model.Item{
-			Name:                     reqItem.Name,
-			Category:                 reqItem.Category,
-			BuyDate:                  utils.ConvertStringToTime(reqItem.BuyDate),
-			BuyPrice:                 reqItem.BuyPrice,
-			UsageFrequencyPeriodDay:  utils.ConvertInt32ToInt(reqItem.UsageFrequencyPeriodDay),
-			UsageFrequencyPeriodTime: utils.ConvertInt32ToInt(reqItem.UsageFrequencyPeriodTime),
-			ColumnName:               columnName,
-		}),
+		Item:     pack.Item(createdItem),
 		BaseResp: nil,
 	}, nil
 }
 
 // UpdateItem implements the ItemServiceImpl interface.
-func (s *ItemServiceImpl) UpdateItem(ctx context.Context, item *item.UpdateItemReq) (err error) {
+func (s *ItemServiceImpl) UpdateItem(ctx context.Context, req *item.UpdateItemReq) (r *item.ItemResp, err error) {
 	// TODO: Your code here...
 	return
 }

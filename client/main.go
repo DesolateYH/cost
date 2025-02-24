@@ -22,7 +22,6 @@ import (
 	"github.com/cloudwego/kitex/client"
 	"github.com/samber/lo"
 	"log"
-	"time"
 )
 
 func main() {
@@ -51,6 +50,5 @@ func main() {
 			log.Fatal(err)
 		}
 		log.Println(resp)
-		time.Sleep(time.Second)
 	}
 }

@@ -5,8 +5,11 @@ import (
 	"github.com/DesolateYH/libary-yh-go/myerrors"
 )
 
-func CreateItem(Items []*model.Item) error {
-	return GetClient().Create(Items).Error
+func CreateItem(item *model.Item) (*model.Item, error) {
+	if err := GetClient().Create(item).Error; err != nil {
+		return nil, err
+	}
+	return item, nil
 }
 
 func DeleteItem(ItemId int64) error {
