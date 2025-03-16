@@ -19,6 +19,7 @@ import (
 	"context"
 	"cost/kitex_gen/cost/item"
 	"cost/kitex_gen/cost/item/itemservice"
+	"fmt"
 	"github.com/cloudwego/kitex/client"
 	"github.com/samber/lo"
 	"log"
@@ -31,7 +32,7 @@ func main() {
 	}
 	for {
 		// Create a new item
-		createResp, err := client.CreateItem(context.Background(), &item.CreateItemReq{
+		_, err := client.CreateItem(context.Background(), &item.CreateItemReq{
 			Name:                     "Test Item",
 			Category:                 lo.ToPtr("Test Category"),
 			BuyDate:                  lo.ToPtr("2024-03-20"),
@@ -43,12 +44,18 @@ func main() {
 			log.Fatal(err)
 		}
 
-		resp, err := client.GetItem(context.Background(), &item.GetItemReq{
-			ItemId: createResp.Item.ItemId,
-		})
+		items, err := client.ListItems(context.Background(), &item.ListItemsReq{})
 		if err != nil {
-			log.Fatal(err)
+			return
 		}
-		log.Println(resp)
+		fmt.Println(items)
+
+		//resp, err := client.GetItem(context.Background(), &item.GetItemReq{
+		//	ItemId: createResp.Item.ItemId,
+		//})
+		//if err != nil {
+		//	log.Fatal(err)
+		//}
+		//log.Println(resp)
 	}
 }

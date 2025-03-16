@@ -21,7 +21,7 @@ struct GetItemReq {
 
 struct ItemResp {
   1: Item item
-  255: base.BaseResp baseResp
+  255: base.BaseResp base_resp
 }
 
 struct CreateItemReq {
@@ -45,8 +45,20 @@ struct UpdateItemReq {
   8: optional i32 column_name
 }
 
+struct ListItemsReq {
+  1: optional i32 offset
+  2: optional i32 limit
+}
+
+struct ListItemsResp {
+  1: list<Item> items
+  2: i32 total
+  255: base.BaseResp base_resp
+}
+
 service ItemService {
   ItemResp getItem(1: GetItemReq req)
   ItemResp createItem(1: CreateItemReq req)
   ItemResp updateItem(1: UpdateItemReq req)
+  ListItemsResp ListItems(1: ListItemsReq req)
 }

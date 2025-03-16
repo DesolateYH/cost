@@ -14,6 +14,7 @@ type Client interface {
 	GetItem(ctx context.Context, req *item.GetItemReq, callOptions ...callopt.Option) (r *item.ItemResp, err error)
 	CreateItem(ctx context.Context, req *item.CreateItemReq, callOptions ...callopt.Option) (r *item.ItemResp, err error)
 	UpdateItem(ctx context.Context, req *item.UpdateItemReq, callOptions ...callopt.Option) (r *item.ItemResp, err error)
+	ListItems(ctx context.Context, req *item.ListItemsReq, callOptions ...callopt.Option) (r *item.ListItemsResp, err error)
 }
 
 // NewClient creates a client for the service defined in IDL.
@@ -58,4 +59,9 @@ func (p *kItemServiceClient) CreateItem(ctx context.Context, req *item.CreateIte
 func (p *kItemServiceClient) UpdateItem(ctx context.Context, req *item.UpdateItemReq, callOptions ...callopt.Option) (r *item.ItemResp, err error) {
 	ctx = client.NewCtxWithCallOptions(ctx, callOptions)
 	return p.kClient.UpdateItem(ctx, req)
+}
+
+func (p *kItemServiceClient) ListItems(ctx context.Context, req *item.ListItemsReq, callOptions ...callopt.Option) (r *item.ListItemsResp, err error) {
+	ctx = client.NewCtxWithCallOptions(ctx, callOptions)
+	return p.kClient.ListItems(ctx, req)
 }

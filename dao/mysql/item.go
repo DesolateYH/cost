@@ -12,6 +12,14 @@ func CreateItem(item *model.Item) (*model.Item, error) {
 	return item, nil
 }
 
+func ListItems() ([]*model.Item, error) {
+	var items []*model.Item
+	if err := GetClient().Find(&items).Error; err != nil {
+		return nil, myerrors.WrapError(err)
+	}
+	return items, nil
+}
+
 func DeleteItem(ItemId int64) error {
 	return GetClient().Where("id = ?", ItemId).Delete(&model.Item{}).Error
 }

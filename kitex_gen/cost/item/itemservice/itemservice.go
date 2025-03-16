@@ -34,6 +34,13 @@ var serviceMethods = map[string]kitex.MethodInfo{
 		false,
 		kitex.WithStreamingMode(kitex.StreamingNone),
 	),
+	"ListItems": kitex.NewMethodInfo(
+		listItemsHandler,
+		newItemServiceListItemsArgs,
+		newItemServiceListItemsResult,
+		false,
+		kitex.WithStreamingMode(kitex.StreamingNone),
+	),
 }
 
 var (
@@ -154,6 +161,24 @@ func newItemServiceUpdateItemResult() interface{} {
 	return item.NewItemServiceUpdateItemResult()
 }
 
+func listItemsHandler(ctx context.Context, handler interface{}, arg, result interface{}) error {
+	realArg := arg.(*item.ItemServiceListItemsArgs)
+	realResult := result.(*item.ItemServiceListItemsResult)
+	success, err := handler.(item.ItemService).ListItems(ctx, realArg.Req)
+	if err != nil {
+		return err
+	}
+	realResult.Success = success
+	return nil
+}
+func newItemServiceListItemsArgs() interface{} {
+	return item.NewItemServiceListItemsArgs()
+}
+
+func newItemServiceListItemsResult() interface{} {
+	return item.NewItemServiceListItemsResult()
+}
+
 type kClient struct {
 	c client.Client
 }
@@ -189,6 +214,16 @@ func (p *kClient) UpdateItem(ctx context.Context, req *item.UpdateItemReq) (r *i
 	_args.Req = req
 	var _result item.ItemServiceUpdateItemResult
 	if err = p.c.Call(ctx, "updateItem", &_args, &_result); err != nil {
+		return
+	}
+	return _result.GetSuccess(), nil
+}
+
+func (p *kClient) ListItems(ctx context.Context, req *item.ListItemsReq) (r *item.ListItemsResp, err error) {
+	var _args item.ItemServiceListItemsArgs
+	_args.Req = req
+	var _result item.ItemServiceListItemsResult
+	if err = p.c.Call(ctx, "ListItems", &_args, &_result); err != nil {
 		return
 	}
 	return _result.GetSuccess(), nil

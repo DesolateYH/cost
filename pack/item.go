@@ -32,7 +32,7 @@ func Item(model *model.Item) *item.Item {
 	}
 
 	if model.BuyDate != nil {
-		packedItem.BuyDate = lo.ToPtr(model.BuyDate.Format("2006-01-02 15:04:05"))
+		packedItem.BuyDate = lo.ToPtr(model.BuyDate.Format("2006-01-02"))
 	}
 
 	return packedItem
